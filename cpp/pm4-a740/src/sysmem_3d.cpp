@@ -4290,7 +4290,7 @@ NmEmitStatus emit_sysmem_lrz_begin(IbWriter &writer, uint64_t lrz_scratch_va,
     }
     const uint32_t w = rp.render_width;
     const uint32_t h = rp.render_height;
-    if (w == 0u || h == 0u) {
+    if (w < 16u || h < 16u) {
         return NM_EMIT_OK;
     }
     // Exact Mesa fdl6_lrz_layout_init<A7XX> & fdl6_lrz_get_fc_size<A7XX> (1x, 1 layer).
